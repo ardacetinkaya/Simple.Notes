@@ -1,0 +1,59 @@
+@ApiService_HostAddress = http://localhost:5393/v1
+
+###
+
+# Get all notes
+GET {{ApiService_HostAddress}}/notes?sortBy=desc
+Accept: application/json
+
+###
+
+# Get all notes
+GET {{ApiService_HostAddress}}/notes/search?q=react
+Accept: application/json
+
+###
+
+# Post a work-related note
+POST {{ApiService_HostAddress}}/notes
+Content-Type: application/json
+
+{
+  "content": "Meeting with team at 3 PM to discuss project requirements",
+  "category": "work"
+}
+
+###
+
+# Post a note without category
+POST {{ApiService_HostAddress}}/notes
+Content-Type: application/json
+
+{
+  "content": "Remember to buy groceries: milk, bread, eggs",
+  "category": null
+}
+
+###
+
+# Post a coding note
+POST {{ApiService_HostAddress}}/notes
+Content-Type: application/json
+
+{
+  "content": "Fix CORS issue in Notes API - uncomment CORS configuration in Program.cs",
+  "category": "coding"
+}
+
+###
+
+# Post a long note
+POST {{ApiService_HostAddress}}/notes
+Content-Type: application/json
+
+{
+  "content": "Today I learned about CORS (Cross-Origin Resource Sharing) and how it's essential for web security. When a web application running on one domain tries to access resources from another domain, the browser enforces CORS policy to prevent potentially malicious requests. To fix CORS issues, we need to configure the server to explicitly allow cross-origin requests from trusted domains.",
+  "category": "learning"
+}
+
+###
